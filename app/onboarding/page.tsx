@@ -189,8 +189,9 @@ export default function OnboardingPage() {
       </div>
 
       {/* Form panel */}
-      <div className="flex-1 flex items-center justify-center px-4 sm:px-10 py-12">
-        <div className="w-full max-w-md">
+      <div className="flex-1 flex items-center justify-center px-6 sm:px-12 py-12"
+        style={{ background: "linear-gradient(160deg, #FAFAF8 0%, #F4EEE5 100%)" }}>
+        <div className="w-full max-w-[420px]">
           <Link href="/" className="flex items-center gap-2.5 mb-10">
             <div className="w-8 h-8 rounded-xl bg-gold-gradient flex items-center justify-center">
               <Sparkles size={15} className="text-white" />
@@ -198,42 +199,58 @@ export default function OnboardingPage() {
             <span className="font-[900] text-xl text-charcoal">Quintara</span>
           </Link>
 
-          <h1 className="text-2xl font-[900] text-charcoal mb-2" style={{ letterSpacing: "-0.025em" }}>
+          <h1 className="text-[1.75rem] font-[900] text-charcoal mb-1.5" style={{ letterSpacing: "-0.03em" }}>
             Reveal your cosmic profile
           </h1>
-          <p className="text-stone text-sm mb-8">
+          <p className="text-sm mb-8" style={{ color: "#8A7C6E" }}>
             Your birth date is the key. We calculate your three-system profile instantly.
           </p>
 
           <form onSubmit={handleBirthData} className="space-y-5">
+            {/* Name */}
             <div>
-              <label className="block text-xs font-[700] text-stone uppercase tracking-wide mb-2">
+              <label className="block text-xs font-[800] uppercase tracking-widest mb-2.5"
+                style={{ color: "#6B5E52" }}>
                 Your Name
               </label>
-              <div className="relative">
-                <User size={15} className="absolute left-4 top-1/2 -translate-y-1/2 text-muted" />
+              <div className="relative flex items-center">
+                <div className="absolute left-3.5 w-8 h-8 rounded-xl flex items-center justify-center pointer-events-none flex-shrink-0"
+                  style={{ background: "rgba(200,144,10,0.12)" }}>
+                  <User size={15} style={{ color: "#C8900A" }} />
+                </div>
                 <input type="text" value={name} onChange={(e) => setName(e.target.value)}
-                  className="input-field pl-11" placeholder="How shall we call you?" />
+                  className="input-field"
+                  style={{ paddingLeft: "3.75rem", background: "#FFFFFF" }}
+                  placeholder="How shall we call you?"
+                  autoComplete="name" />
               </div>
             </div>
 
+            {/* Date of Birth */}
             <div>
-              <label className="block text-xs font-[700] text-stone uppercase tracking-wide mb-2">
+              <label className="block text-xs font-[800] uppercase tracking-widest mb-2.5"
+                style={{ color: "#6B5E52" }}>
                 Date of Birth
               </label>
-              <div className="relative">
-                <Calendar size={15} className="absolute left-4 top-1/2 -translate-y-1/2 text-muted" />
+              <div className="relative flex items-center">
+                <div className="absolute left-3.5 w-8 h-8 rounded-xl flex items-center justify-center pointer-events-none flex-shrink-0"
+                  style={{ background: "rgba(200,144,10,0.12)" }}>
+                  <Calendar size={15} style={{ color: "#C8900A" }} />
+                </div>
                 <input type="date" value={birthDate} onChange={(e) => setBirthDate(e.target.value)}
-                  required max="2010-01-01" min="1900-01-01" className="input-field pl-11" />
+                  required max="2010-01-01" min="1900-01-01"
+                  className="input-field"
+                  style={{ paddingLeft: "3.75rem", background: "#FFFFFF", colorScheme: "light" }} />
               </div>
-              <p className="text-xs text-muted mt-2 flex items-center gap-1.5">
+              <p className="text-xs mt-2 flex items-center gap-1.5" style={{ color: "#8A7C6E" }}>
                 <CheckCircle2 size={11} style={{ color: "#0FA877" }} />
                 Used only to calculate your profile. Never shared.
               </p>
             </div>
 
             <button type="submit" disabled={loading || !birthDate}
-              className="btn-gold w-full justify-center text-base disabled:opacity-50 disabled:cursor-not-allowed disabled:transform-none">
+              className="btn-gold w-full justify-center disabled:opacity-50 disabled:cursor-not-allowed disabled:transform-none"
+              style={{ padding: "1rem 1.5rem", fontSize: "0.9375rem", marginTop: "0.5rem" }}>
               {loading ? (
                 <>
                   <span className="w-4 h-4 border-2 border-white/40 border-t-white rounded-full animate-spin" />
