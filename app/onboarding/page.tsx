@@ -5,8 +5,7 @@ import { calcLifePath, LIFE_PATH_MEANINGS } from "@/lib/numerology";
 import { getSunSignFromDate, getChineseAnimal } from "@/lib/astrology";
 import Link from "next/link";
 import { Sparkles, Calendar, User, ArrowRight, CheckCircle2, Hash, Star, Sun } from "lucide-react";
-
-const DEMO_MODE = process.env.NEXT_PUBLIC_DEMO_MODE === "true";
+import { DEMO_MODE } from "@/lib/demo-profile";
 
 type Step = "birthdata" | "reveal";
 
