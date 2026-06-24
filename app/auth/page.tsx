@@ -2,7 +2,7 @@
 
 import { useState, Suspense } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
-import { createClient } from "@/lib/supabase/client";
+import { DEMO_MODE } from "@/lib/demo-profile";
 import {
   Sparkles, Mail, Lock, ArrowRight, CheckCircle2, Star, Eye, EyeOff,
 } from "lucide-react";
@@ -27,6 +27,19 @@ function AuthForm() {
     setLoading(true);
     setError(null);
     setSuccess(null);
+
+    // Demo mode — bypass Supabase and show the full flow with sample data
+    if (DEMO_MODE) {
+      await new Promise((r) => setTimeout(r, 600));
+      if (mode === "signup") {
+        router.push("/onboarding");
+      } else {
+        router.push(searchParams.get("redirect") ?? "/dashboard");
+      }
+      return;
+    }
+
+    const { createClient } = await import("@/lib/supabase/client");
     const supabase = createClient();
     if (mode === "signup") {
       const { error } = await supabase.auth.signUp({
